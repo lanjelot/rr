@@ -83,7 +83,7 @@ export default function About() {
 
       <Section
         title="Where events come from"
-        intro="New events are constantly collected from the places below, organised using AI, and reviewed by a human."
+        intro="New events are constantly collected from the places below and organised using AI."
       >
         <ul className="grid sm:grid-cols-3 gap-3">
           {SOURCES.map(({ Icon, title, description, href }) => (
