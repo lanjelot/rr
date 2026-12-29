@@ -2,7 +2,7 @@
 // event in the static data snapshot, with the event's title and flyer as Open
 // Graph tags. GitHub Pages serves those files as-is, so a shared event link
 // gets a proper preview in WhatsApp and the like (crawlers don't run the app),
-// then the app boots on the event page as usual.
+// then the app boots on the event page as usual. The homepage gets its own tags.
 //
 //   node scripts/event-pages.mjs build/client
 
@@ -11,7 +11,6 @@ import { join } from "node:path";
 
 const buildDir = process.argv[2] ?? "build/client";
 
-const shell = readFileSync(join(buildDir, "index.html"), "utf8");
 const events = JSON.parse(readFileSync(join(buildDir, "data/events.json"), "utf8"));
 const origin = `https://${readFileSync(join(buildDir, "CNAME"), "utf8").trim()}`;
 
@@ -35,6 +34,33 @@ function formatStart(startAt) {
   });
 }
 
+function pageTags({ title, heading, description, url, image }) {
+  return [
+    `<title>${escape(title)}</title>`,
+    `<meta name="description" content="${escape(description)}"/>`,
+    `<meta property="og:type" content="website"/>`,
+    `<meta property="og:site_name" content="The Rave Roster"/>`,
+    `<meta property="og:url" content="${escape(url)}"/>`,
+    `<meta property="og:title" content="${escape(heading)}"/>`,
+    `<meta property="og:description" content="${escape(description)}"/>`,
+    `<meta property="og:image" content="${escape(image)}"/>`,
+    `<meta name="twitter:card" content="summary_large_image"/>`,
+  ].join("");
+}
+
+const homeTags = pageTags({
+  title: "The Rave Roster",
+  heading: "The Rave Roster",
+  description: "Every rave, doof and festival in one spot. See what's coming up across Australia.",
+  url: `${origin}/`,
+  image: `${origin}/raveroster/preview.jpg`,
+}) + `<meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>`;
+
+// Without the homepage's tags, in case this already ran on the same build.
+const shell = readFileSync(join(buildDir, "index.html"), "utf8").replace(homeTags, "");
+// A function, so a "$" in an event's name isn't read as a replacement pattern.
+const withTags = (tags) => shell.replace("</head>", () => `${tags}</head>`);
+
 for (const event of events) {
   const url = `${origin}/events/${event.id}/`;
   const title = `${event.name} | The Rave Roster`;
@@ -44,21 +70,13 @@ for (const event of events) {
     event.artists || event.djs,
   ].filter(Boolean).join(" · ");
 
-  const tags = [
-    `<title>${escape(title)}</title>`,
-    `<meta name="description" content="${escape(description)}"/>`,
-    `<meta property="og:type" content="website"/>`,
-    `<meta property="og:site_name" content="The Rave Roster"/>`,
-    `<meta property="og:url" content="${escape(url)}"/>`,
-    `<meta property="og:title" content="${escape(event.name)}"/>`,
-    `<meta property="og:description" content="${escape(description)}"/>`,
-    `<meta property="og:image" content="${escape(origin + previewPath(event.flyer))}"/>`,
-    `<meta name="twitter:card" content="summary_large_image"/>`,
-  ].join("");
+  const tags = pageTags({ title, heading: event.name, description, url, image: origin + previewPath(event.flyer) });
 
   const dir = join(buildDir, "events", String(event.id));
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "index.html"), shell.replace("</head>", `${tags}</head>`));
+  writeFileSync(join(dir, "index.html"), withTags(tags));
 }
+
+writeFileSync(join(buildDir, "index.html"), withTags(homeTags));
 
 console.log(`Wrote ${events.length} event pages to ${join(buildDir, "events")}`);
