@@ -24,11 +24,6 @@ export function EventLargeCard({ event }: { event: Event; }) {
           <div className="absolute top-2 right-2">
             <RegionBadge event={event} />
           </div>
-          {isHappeningNow(event) && (
-            <span className="absolute bottom-2 right-2 rounded-md bg-red-300 px-3 text-black">
-              Happening now
-            </span>
-          )}
         </div>
 
         <div>
@@ -37,13 +32,17 @@ export function EventLargeCard({ event }: { event: Event; }) {
             <ul>
               {eventLineup(event) && <li className="line-clamp-3">🎧 {eventLineup(event)}</li>}
               {event.promoter && <li>🌀 {event.promoter}</li>}
-              <li>📅 {eventDate(event)}</li>
+              <li className="flex flex-wrap justify-between gap-x-1">
+                <span>📅 {eventDate(event)}</span>
+                {isHappeningNow(event)
+                  ? <span className="bg-red-300 rounded-md px-3 text-black">Happening now</span>
+                  : <AddToCalendar event={event} />}
+              </li>
               <li>⏰ {eventTime(event)}</li>
               <li>📍 {event.location}</li>
               {event.venue && (
                 <li>🏛️ {event.venue}</li>
               )}
-              {!isHappeningNow(event) && <li><AddToCalendar event={event} /></li>}
             </ul>
             {/* The card has no fill, so the chips need their own shade on the page. */}
             <GenreChips event={event} className="mt-2" chipClassName="bg-zinc-100" />

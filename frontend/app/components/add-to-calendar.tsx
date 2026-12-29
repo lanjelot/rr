@@ -6,8 +6,8 @@ import { isFutureEvent } from "~/lib/utils";
 import { Button } from "./ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 
-// Sits on its own line under an event's details, as the date and time can each
-// fill a line on a phone. Google gets a prefilled event; every other
+// Sits beside the date on the large card, and on its own line under the details
+// elsewhere, where the date can fill a line on a phone. Google gets a prefilled event; every other
 // calendar app opens the .ics file.
 export function AddToCalendar({ event }: { event: Event }) {
   const [open, setOpen] = useState(false);

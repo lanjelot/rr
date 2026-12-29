@@ -64,11 +64,13 @@ export function EventDetails({ event }: { event: Event; }) {
                 {isHappeningNow(event) && <span className="bg-red-300 rounded-md px-3 text-black">Happening now</span>}
               </li>
               <li>⏰ {eventTime(event)}</li>
+              {!isHappeningNow(event) && <li><AddToCalendar event={event} /></li>}
+            </ul>
+            <ul>
               <li>📍 {event.location}</li>
               {event.venue && (
                 <li>🏛️ {event.venue}</li>
               )}
-              {!isHappeningNow(event) && <li><AddToCalendar event={event} /></li>}
             </ul>
             <ul>
               <EventGenres event={event} />
