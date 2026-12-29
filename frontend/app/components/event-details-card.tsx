@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { trackRave, useTrackRaveView } from "~/lib/analytics";
 import type { Event } from "~/lib/data";
 import { cn, eventDate, eventLineup, eventTime, isHappeningNow } from "~/lib/utils";
 import { useUrlDialog, useUrlDialogParam } from "~/hooks/url-dialog";
@@ -199,6 +200,8 @@ function EventDialogContent({ className, ...props }: ComponentProps<typeof Dialo
 // Renders DialogTitle/DialogClose, so it has to live inside a <DialogContent>.
 // `children` are overlaid on the flyer, for EventListDialog's counter.
 export function EventDetailsCard({ event, eventDay, children }: { event: Event; eventDay?: EventDay; children?: ReactNode }) {
+  useTrackRaveView(event);
+
   return (
     <div className="relative flex-1 min-h-0 flex flex-col gap-3">
       <div className="relative shrink-0">
@@ -274,7 +277,7 @@ export function EventActions({ event, className }: { event: Event; className?: s
     <div className={cn("@container flex items-center gap-2 text-muted-foreground", className)}>
       {event.ticket && (
         <Button asChild variant="rave" className="flex-1">
-          <a href={event.ticket} target="_blank" rel="noopener noreferrer">
+          <a href={event.ticket} target="_blank" rel="noopener noreferrer" onClick={() => trackRave("ticket_click", event)}>
             Get Tickets
             <ArrowTopRightOnSquareIcon />
           </a>

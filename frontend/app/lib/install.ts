@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { track } from "./analytics";
 
 // Not in TypeScript's DOM types: only Chromium browsers have it.
 type InstallPromptEvent = globalThis.Event & { prompt: () => Promise<{ outcome: "accepted" | "dismissed" }> };
@@ -18,7 +19,12 @@ if (typeof window !== "undefined") {
     event.preventDefault();
     setInstallPrompt(event as InstallPromptEvent);
   });
-  window.addEventListener("appinstalled", () => setInstallPrompt(null));
+  // Chromium only: iPhones never report an install, so root.tsx also tags all
+  // analytics with app_mode.
+  window.addEventListener("appinstalled", () => {
+    setInstallPrompt(null);
+    track("pwa_install");
+  });
 }
 
 function isInstalled(): boolean {

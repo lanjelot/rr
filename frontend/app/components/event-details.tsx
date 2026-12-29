@@ -1,3 +1,4 @@
+import { useTrackRaveView } from "~/lib/analytics";
 import type { Event } from "~/lib/data";
 import { isHappeningNow, eventDate, eventLineup, eventTime } from "~/lib/utils";
 import { renderTextWithLinksAndBreaks } from "./render-text-with-links";
@@ -16,6 +17,7 @@ export function EventDetails({ event }: { event: Event; }) {
   const navigate = useNavigate();
   const location = useLocation();
   const { open, setOpen, closeOverlay } = useFlyerOverlay(event.id);
+  useTrackRaveView(event);
 
   return (
     <>

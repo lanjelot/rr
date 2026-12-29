@@ -39,7 +39,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-W4YMRP9BCT" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-W4YMRP9BCT');`,
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-W4YMRP9BCT',{app_mode:matchMedia('(display-mode: standalone)').matches?'app':'browser'});`,
           }}
         />
       </head>
