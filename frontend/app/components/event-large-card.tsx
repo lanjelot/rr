@@ -12,12 +12,6 @@ export function EventLargeCard({ event }: { event: Event; }) {
     <>
       <div className="flex flex-col gap-1 border rounded-xl">
         <div className="relative overflow-hidden rounded-t-xl">
-          {/* Blurred copy fills the letterbox around the contained flyer. */}
-          <img
-            src={event.preview}
-            alt=""
-            className="absolute inset-0 size-full object-cover scale-110 blur-xl"
-          />
           {/* relative: paint above the absolutely-positioned blur. */}
           <img
             src={event.preview}

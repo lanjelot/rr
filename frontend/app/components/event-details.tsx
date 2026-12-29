@@ -7,7 +7,6 @@ import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { useFlyerOverlay, FlyerOverlay } from "../hooks/flyer-overlay";
 import { DateBadge, RegionBadge } from "./event-badges";
 import { AddToCalendar } from "./add-to-calendar";
-import { FlyerBackdrop } from "./flyer-backdrop";
 import { EventActions } from "./event-details-card";
 import { EventLocationMap } from "./event-location-map";
 import { EventGenres } from "./event-genres";
@@ -20,7 +19,6 @@ export function EventDetails({ event }: { event: Event; }) {
 
   return (
     <>
-      <FlyerBackdrop src={event.preview} className="fixed" />
       <div className="flex flex-col gap-3">
         <Button
           variant="outline"

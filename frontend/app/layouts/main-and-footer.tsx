@@ -44,8 +44,7 @@ export default function Component(_: Route.ComponentProps) {
       <RegionProvider>
         <GenreProvider>
           <BookmarksProvider>
-            {/* isolate: an event page puts its blurred flyer behind everything here. */}
-            <div className="max-w-3xl mx-auto isolate">
+            <div className="max-w-3xl mx-auto">
               <main className="pb-20 min-h-screen p-3">
                 <Navbar />
 

@@ -7,7 +7,6 @@ import { Button } from "./ui/button";
 import { Dialog, DialogClose, DialogContent, DialogPortal, DialogTitle, DialogTrigger } from "./ui/dialog";
 import { ArrowTopRightOnSquareIcon, CheckIcon, ChevronLeftIcon, ChevronRightIcon, MapPinIcon, ShareIcon, XCircleIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { AddToCalendar } from "./add-to-calendar";
-import { FlyerBackdrop } from "./flyer-backdrop";
 import { BookmarkButton } from "./bookmark-button";
 import { EventGenres } from "./event-genres";
 
@@ -201,8 +200,7 @@ function EventDialogContent({ className, ...props }: ComponentProps<typeof Dialo
 // `children` are overlaid on the flyer, for EventListDialog's counter.
 export function EventDetailsCard({ event, eventDay, children }: { event: Event; eventDay?: EventDay; children?: ReactNode }) {
   return (
-    <div className="relative isolate flex-1 min-h-0 flex flex-col gap-3">
-      <FlyerBackdrop src={event.preview} className="absolute rounded-xl" />
+    <div className="relative flex-1 min-h-0 flex flex-col gap-3">
       <div className="relative shrink-0">
         {/* Keyed so stepping to another event blanks the old flyer rather than
             leaving it up beside the new event's details until the new one loads. */}
