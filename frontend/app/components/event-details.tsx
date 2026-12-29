@@ -59,17 +59,16 @@ export function EventDetails({ event }: { event: Event; }) {
               )}
             </ul>
             <ul>
-              <li className="flex justify-between gap-1">
+              <li className="flex flex-wrap justify-between gap-x-1">
                 <span>📅 {eventDate(event)}</span>
-                {isHappeningNow(event)
-                  ? <span className="bg-red-300 rounded-md px-3 text-black">Happening now</span>
-                  : <AddToCalendar event={event} />}
+                {isHappeningNow(event) && <span className="bg-red-300 rounded-md px-3 text-black">Happening now</span>}
               </li>
               <li>⏰ {eventTime(event)}</li>
               <li>📍 {event.location}</li>
               {event.venue && (
                 <li>🏛️ {event.venue}</li>
               )}
+              {!isHappeningNow(event) && <li><AddToCalendar event={event} /></li>}
             </ul>
             <ul>
               <EventGenres event={event} />

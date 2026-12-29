@@ -35,17 +35,15 @@ export function EventLargeCard({ event }: { event: Event; }) {
           <div className="text-center text-xl leading-tight font-heading font-bold px-3 pt-2">{event.name}</div>
           <div className="p-3 text-sm text-muted-foreground">
             <ul>
-              {eventLineup(event) && <li>🎧 {eventLineup(event)}</li>}
+              {eventLineup(event) && <li className="line-clamp-3">🎧 {eventLineup(event)}</li>}
               {event.promoter && <li>🌀 {event.promoter}</li>}
-              <li className="flex justify-between gap-1">
-                <span>📅 {eventDate(event)}</span>
-                {!isHappeningNow(event) && <AddToCalendar event={event} />}
-              </li>
+              <li>📅 {eventDate(event)}</li>
               <li>⏰ {eventTime(event)}</li>
               <li>📍 {event.location}</li>
               {event.venue && (
                 <li>🏛️ {event.venue}</li>
               )}
+              {!isHappeningNow(event) && <li><AddToCalendar event={event} /></li>}
             </ul>
             {/* The card has no fill, so the chips need their own shade on the page. */}
             <GenreChips event={event} className="mt-2" chipClassName="bg-zinc-100" />

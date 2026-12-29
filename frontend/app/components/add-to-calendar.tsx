@@ -6,7 +6,8 @@ import { isFutureEvent } from "~/lib/utils";
 import { Button } from "./ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 
-// Sits beside an event's date. Google gets a prefilled event; every other
+// Sits on its own line under an event's details, as the date and time can each
+// fill a line on a phone. Google gets a prefilled event; every other
 // calendar app opens the .ics file.
 export function AddToCalendar({ event }: { event: Event }) {
   const [open, setOpen] = useState(false);
@@ -23,7 +24,7 @@ export function AddToCalendar({ event }: { event: Event }) {
           <CalendarDaysIcon className="size-4" /> Add to calendar
         </button>
       </PopoverTrigger>
-      <PopoverContent align="end" className="w-56 p-1 gap-1">
+      <PopoverContent align="start" className="w-56 p-1 gap-1">
         <Button variant="ghost" className="justify-start" asChild>
           <a href={googleCalendarUrl(event)} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
             <img src="/raveroster/google-calendar.svg" alt="" className="size-4" /> Google Calendar

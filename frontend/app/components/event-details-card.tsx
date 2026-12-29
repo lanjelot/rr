@@ -226,19 +226,18 @@ export function EventDetailsCard({ event, eventDay, children }: { event: Event; 
         <DialogTitle className="text-center text-lg leading-tight font-bold">{event.name}</DialogTitle>
         <div className="flex flex-col gap-3 text-sm text-foreground/85">
           <ul>
-            {eventLineup(event) && <li>🎧 {eventLineup(event)}</li>}
+            {eventLineup(event) && <li className="line-clamp-2">🎧 {eventLineup(event)}</li>}
             {event.promoter && <li>🌀 {event.promoter}</li>}
           </ul>
           <ul>
-            <li className="flex justify-between gap-1">
+            <li className="flex flex-wrap justify-between gap-x-1">
               <span>📅 {eventDate(event)}</span>
-              {isHappeningNow(event)
-                ? <span className="bg-red-300 rounded-md px-3 text-black">Happening now</span>
-                : <AddToCalendar event={event} />}
+              {isHappeningNow(event) && <span className="bg-red-300 rounded-md px-3 text-black">On now</span>}
             </li>
             <li>⏰ {eventTime(event)}</li>
             <li>📍 {event.location}</li>
             {event.venue && <li>🏛️ {event.venue}</li>}
+            {!isHappeningNow(event) && <li><AddToCalendar event={event} /></li>}
           </ul>
           {(event.genre || !!event.canonical_genres?.length) && (
             <ul>
