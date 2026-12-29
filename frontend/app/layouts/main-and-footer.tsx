@@ -45,7 +45,7 @@ export default function Component(_: Route.ComponentProps) {
         <GenreProvider>
           <BookmarksProvider>
             <div className="max-w-3xl mx-auto">
-              <main className="pb-20 min-h-screen p-3">
+              <main className="min-h-screen p-3 pb-[calc(5rem+env(safe-area-inset-bottom))]">
                 <Navbar />
 
                 {/* <hr className="my-3 mx-auto w-full" /> */}
@@ -53,7 +53,8 @@ export default function Component(_: Route.ComponentProps) {
                 <Outlet />
               </main>
 
-              <footer className="fixed bottom-0 left-0 right-0 backdrop-blur-md bg-zinc-100/80 border-t border-black/10 dark:bg-zinc-900/80 dark:border-white/10">
+              {/* Padded clear of the iPhone's home bar, which overlaps the installed app. */}
+              <footer className="pb-[env(safe-area-inset-bottom)] fixed bottom-0 left-0 right-0 backdrop-blur-md bg-zinc-100/80 border-t border-black/10 dark:bg-zinc-900/80 dark:border-white/10">
                 <div className="max-w-3xl mx-auto flex gap-3 justify-evenly">
                   <FooterNavLink
                     to="/"

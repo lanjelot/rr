@@ -7,11 +7,17 @@ import {
   ScrollRestoration,
 } from "react-router";
 
+import { useEffect } from "react";
 import type { Route } from "./+types/root";
 import "./app.css";
 import { LoadingScreen } from "./components/loading-screen";
+import "./lib/install";
+import { registerServiceWorker } from "./lib/offline";
 
-export const links: Route.LinksFunction = () => [];
+export const links: Route.LinksFunction = () => [
+  { rel: "manifest", href: "/manifest.webmanifest" },
+  { rel: "apple-touch-icon", href: "/raveroster/icons/apple-touch-icon.png" },
+];
 
 export function HydrateFallback() {
   return <LoadingScreen />;
@@ -24,7 +30,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#090c11" />
+        <meta name="apple-mobile-web-app-title" content="Rave Roster" />
         <Meta />
         <Links />
         <script dangerouslySetInnerHTML={{ __html: `(function(){var t=localStorage.getItem('theme')??'dark';if(t==='dark')document.documentElement.classList.add('dark');})();` }} />
@@ -45,6 +53,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  useEffect(registerServiceWorker, []);
+
   return <Outlet />;
 }
 

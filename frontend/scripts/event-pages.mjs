@@ -3,10 +3,12 @@
 // Graph tags. GitHub Pages serves those files as-is, so a shared event link
 // gets a proper preview in WhatsApp and the like (crawlers don't run the app),
 // then the app boots on the event page as usual. The homepage gets its own tags.
+// Also writes the service worker, which has to list the build's files.
 //
 //   node scripts/event-pages.mjs build/client
 
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const buildDir = process.argv[2] ?? "build/client";
@@ -78,5 +80,24 @@ for (const event of events) {
 }
 
 writeFileSync(join(buildDir, "index.html"), withTags(homeTags));
+
+// The app shell and everything it can load, for the service worker to keep.
+const precache = [
+  "/",
+  "/raveroster/avatar.jpg",
+  "/raveroster/google-calendar.svg",
+  ...readdirSync(join(buildDir, "assets")).sort().map((name) => `/assets/${name}`),
+];
+const template = readFileSync(new URL("sw.js", import.meta.url), "utf8");
+// Asset names carry a hash of their content, so the list changes with any of them.
+const version = createHash("sha256")
+  .update(template).update(withTags(homeTags)).update(precache.join("\n"))
+  .digest("hex").slice(0, 12);
+writeFileSync(
+  join(buildDir, "sw.js"),
+  template
+    .replace("__VERSION__", version)
+    .replace("__PRECACHE__", () => JSON.stringify(precache, null, 2)),
+);
 
 console.log(`Wrote ${events.length} event pages to ${join(buildDir, "events")}`);

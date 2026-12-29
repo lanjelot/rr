@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
+import { keepFlyersOffline } from "~/lib/offline";
 
 const STORAGE_KEY = "bookmarkedEvents";
 
@@ -33,6 +34,8 @@ export function BookmarksProvider({ children }: { children: React.ReactNode }) {
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
   }, []);
+
+  useEffect(() => keepFlyersOffline(bookmarks), [bookmarks]);
 
   function toggleBookmark(id: number) {
     const next = bookmarks.includes(id) ? bookmarks.filter((b) => b !== id) : [...bookmarks, id];

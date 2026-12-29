@@ -5,7 +5,7 @@ export const BACKEND_API = "/api";
 // Set VITE_STATIC_DATA=true at build time to fetch the pre-exported
 // /data/events.json snapshot instead of hitting the live API (used for the
 // GitHub Pages static build, which has no backend to call).
-const STATIC_DATA = import.meta.env.VITE_STATIC_DATA === "true";
+export const STATIC_DATA = import.meta.env.VITE_STATIC_DATA === "true";
 const BASE_URL = import.meta.env.BASE_URL;
 
 // The static export saves a small JPEG copy of each flyer, named after it:

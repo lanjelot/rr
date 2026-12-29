@@ -1,5 +1,6 @@
 import {
   AdjustmentsHorizontalIcon,
+  ArrowDownTrayIcon,
   ArrowUturnLeftIcon,
   CheckIcon,
   ChevronLeftIcon,
@@ -19,6 +20,7 @@ import { useTheme } from "~/contexts/theme-context";
 import { GOOGLE_CALENDAR_SUBSCRIBE } from "~/lib/calendar";
 import { REGIONS, SUBREGIONS, regionLabel } from "~/lib/data";
 import { GENRES } from "~/lib/genres";
+import { promptInstall, useInstallMethod } from "~/lib/install";
 import { cn } from "~/lib/utils";
 
 // "Electronic" is the catch-all genre, and every event is already shown when
@@ -231,6 +233,33 @@ function SubregionList({ region, onClose }: { region: string; onClose: () => voi
 }
 
 // Shows the theme a click switches to.
+// iPhones have no install prompt for sites to open, so there it says how.
+function InstallButton() {
+  const method = useInstallMethod();
+  const [showSteps, setShowSteps] = useState(false);
+
+  if (!method) return null;
+
+  return (
+    <>
+      <Button
+        variant="ghost"
+        className="justify-start"
+        aria-expanded={method === "ios" ? showSteps : undefined}
+        onClick={() => (method === "prompt" ? promptInstall() : setShowSteps(!showSteps))}
+      >
+        Install app
+        <ArrowDownTrayIcon className="ms-auto" />
+      </Button>
+      {method === "ios" && showSteps && (
+        <p className="px-2.5 pb-1 text-xs text-muted-foreground">
+          In Safari, tap Share, then "Add to Home Screen".
+        </p>
+      )}
+    </>
+  );
+}
+
 function ThemeButton() {
   const { isDark, toggleTheme } = useTheme();
 
@@ -363,6 +392,7 @@ export function SettingsMenu({ showFilters }: { showFilters: boolean }) {
               </>
             )}
             <ThemeButton />
+            <InstallButton />
             <Button variant="ghost" className="justify-start" asChild>
               <a href={GOOGLE_CALENDAR_SUBSCRIBE} target="_blank" rel="noopener noreferrer" onClick={() => openChange(false)}>
                 Subscribe in Google Calendar
