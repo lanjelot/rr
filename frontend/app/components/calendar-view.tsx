@@ -375,6 +375,12 @@ export function CalendarView({ events, bookmarkedOnly }: { events: Event[]; book
   };
 
   const [index, setIndex] = useState(initialIndex);
+  // Refreshed events can add or drop days before this one, so find it again.
+  const [indexedEvents, setIndexedEvents] = useState(events);
+  if (events !== indexedEvents) {
+    setIndexedEvents(events);
+    setIndex(initialIndex());
+  }
   const current = Math.min(index, Math.max(dayGroups.length - 1, 0));
   const day = dayGroups[current]?.day;
 

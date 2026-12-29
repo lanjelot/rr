@@ -1,6 +1,5 @@
 import { BookmarkIcon, CalendarDaysIcon, EqualsIcon, ListBulletIcon, MapIcon, Squares2X2Icon } from "@heroicons/react/24/outline";
 import moment from "moment";
-import type { ShouldRevalidateFunctionArgs } from "react-router";
 import { useSearchParams } from "react-router";
 import { EventCompactCard } from "~/components/event-compact-card";
 import { EventListDialog } from "~/components/event-details-card";
@@ -13,6 +12,7 @@ import { useBookmarks } from "~/contexts/bookmarks-context";
 import { useUrlDialogParam } from "~/hooks/url-dialog";
 import { downloadIcs } from "~/lib/calendar";
 import { fetchEvents, type Event } from "~/lib/data";
+import { refetchUnlessParamsChanged } from "~/lib/revalidate";
 import { isFutureEvent } from "~/lib/utils";
 import type { Route } from "./+types/saved";
 
@@ -23,12 +23,7 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
-// Opening an event's dialog only changes the search params; only refetch
-// when actually navigating to the page.
-export function shouldRevalidate({ currentUrl, nextUrl, defaultShouldRevalidate }: ShouldRevalidateFunctionArgs) {
-  if (currentUrl.pathname === nextUrl.pathname) return false;
-  return defaultShouldRevalidate;
-}
+export const shouldRevalidate = refetchUnlessParamsChanged;
 
 export async function clientLoader({
   params,

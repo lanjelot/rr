@@ -1,4 +1,4 @@
-import { redirect } from "react-router";
+import { redirect, type ShouldRevalidateFunctionArgs } from "react-router";
 import type { Route } from "./+types/event";
 import { fetchEvent, fetchEvents } from "~/lib/data";
 import { EventDetails } from "~/components/event-details";
@@ -9,6 +9,13 @@ export function meta({}: Route.MetaArgs) {
     { title: "Event Details | The Rave Roster" },
     { name: "description", content: "Details for this event" },
   ];
+}
+
+// Never refreshed in place: once the event is over it's gone from the list, and
+// the loader would send whoever is reading it off to Explore.
+export function shouldRevalidate({ currentUrl, nextUrl, defaultShouldRevalidate }: ShouldRevalidateFunctionArgs) {
+  if (currentUrl.pathname === nextUrl.pathname) return false;
+  return defaultShouldRevalidate;
 }
 
 export async function clientLoader({

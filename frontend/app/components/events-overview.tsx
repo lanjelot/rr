@@ -340,6 +340,12 @@ export function EventsOverview({
   };
 
   const [index, setIndex] = useState(initialIndex);
+  // Refreshed events can add or drop days before this one, so find it again.
+  const [indexedEvents, setIndexedEvents] = useState(events);
+  if (events !== indexedEvents) {
+    setIndexedEvents(events);
+    setIndex(initialIndex());
+  }
   const current = Math.min(index, Math.max(groups.length - 1, 0));
 
   const rootRef = useRef<HTMLDivElement>(null);
@@ -371,6 +377,11 @@ export function EventsOverview({
     pagerRef.current?.scrollTo({ left: pageLeft(i), behavior: "instant" });
   }, [selectedRegions.join(","), excludedSubregions.join(","), selectedGenres.join(","), hideClubs, bookmarkedOnly]);
 
+  // Refreshed events can move the current day's page along.
+  useLayoutEffect(() => {
+    pagerRef.current?.scrollTo({ left: pageLeft(current), behavior: "instant" });
+  }, [events]);
+
   // The pager is clipped to the current page's height so a short day doesn't
   // sit above a screen of blank space left by its taller neighbours.
   useLayoutEffect(() => {
@@ -397,7 +408,7 @@ export function EventsOverview({
     if (root && root.getBoundingClientRect().top < 0) {
       window.scrollTo({ top: window.scrollY + root.getBoundingClientRect().top, behavior: "instant" });
     }
-  }, [current]);
+  }, [groups[current]?.day]);
 
   // Record the day in the URL so refresh/sharing keep it. Also re-run when the
   // URL's day changes under us: closing the dialog pops back to the entry from

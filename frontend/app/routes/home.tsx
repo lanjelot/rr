@@ -1,7 +1,7 @@
-import type { ShouldRevalidateFunctionArgs } from "react-router";
 import { useSearchParams } from "react-router";
 import type { Route } from "./+types/home";
 import { fetchEvents } from "~/lib/data";
+import { refetchUnlessParamsChanged } from "~/lib/revalidate";
 import { EventsOverview } from "~/components/events-overview";
 import { CalendarView } from "~/components/calendar-view";
 import { Button } from "~/components/ui/button";
@@ -18,12 +18,7 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
-// All views keep their day and open event in the URL; only refetch when
-// actually navigating to the page.
-export function shouldRevalidate({ currentUrl, nextUrl, defaultShouldRevalidate }: ShouldRevalidateFunctionArgs) {
-  if (currentUrl.pathname === nextUrl.pathname) return false;
-  return defaultShouldRevalidate;
-}
+export const shouldRevalidate = refetchUnlessParamsChanged;
 
 export async function clientLoader({
   params,

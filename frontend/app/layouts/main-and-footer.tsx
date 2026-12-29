@@ -9,6 +9,7 @@ import { BookmarksProvider } from "~/contexts/bookmarks-context";
 import { GenreProvider } from "~/contexts/genre-context";
 import { SettingsMenu } from "~/components/settings-menu";
 import { NavSearch } from "~/components/nav-search";
+import { useRefreshOnResume } from "~/hooks/refresh-on-resume";
 
 // Saved ignores the region and genre filters, and About lists no events.
 const ROUTES_WITHOUT_FILTERS = ["/saved", "/about"];
@@ -38,6 +39,7 @@ function Navbar() {
 }
 
 export default function Component(_: Route.ComponentProps) {
+  useRefreshOnResume();
 
   return (
     <ThemeProvider>

@@ -1,6 +1,6 @@
-import type { ShouldRevalidateFunctionArgs } from "react-router";
 import type { Route } from "./+types/explore";
 import { fetchEvents } from "~/lib/data";
+import { refetchUnlessParamsChanged } from "~/lib/revalidate";
 import { Explore } from "~/components/explore";
 
 export function meta({}: Route.MetaArgs) {
@@ -10,12 +10,7 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
-// Typing in the search box rewrites the URL on every keystroke; only refetch
-// when actually navigating to the page.
-export function shouldRevalidate({ currentUrl, nextUrl, defaultShouldRevalidate }: ShouldRevalidateFunctionArgs) {
-  if (currentUrl.pathname === nextUrl.pathname) return false;
-  return defaultShouldRevalidate;
-}
+export const shouldRevalidate = refetchUnlessParamsChanged;
 
 export async function clientLoader({
   params,
