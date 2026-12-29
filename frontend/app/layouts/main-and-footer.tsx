@@ -21,13 +21,13 @@ function Navbar() {
 
   return (
     <div className="flex items-center gap-3 pb-3 mb-3 border-b dark:border-white/25">
-      <Link to="/" className="font-semibold flex gap-3 items-center">
+      <Link to="/" className="font-heading font-bold text-lg flex gap-3 items-center">
         <img
           src="/raveroster/avatar.jpg"
           alt=""
           className="size-8 rounded-md"
         />
-        The Rave Roster
+        <span className="text-rave">The Rave Roster</span>
       </Link>
       <div className="ms-auto flex items-center gap-2">
         <NavSearch />
@@ -44,7 +44,8 @@ export default function Component(_: Route.ComponentProps) {
       <RegionProvider>
         <GenreProvider>
           <BookmarksProvider>
-            <div className="max-w-3xl mx-auto">
+            {/* isolate: an event page puts its blurred flyer behind everything here. */}
+            <div className="max-w-3xl mx-auto isolate">
               <main className="pb-20 min-h-screen p-3">
                 <Navbar />
 

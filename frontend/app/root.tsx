@@ -23,7 +23,7 @@ export const links: Route.LinksFunction = () => [
   },
   {
     rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
+    href: "https://fonts.googleapis.com/css2?family=Syne:wght@600..800&display=swap",
   },
 ];
 
@@ -42,7 +42,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Meta />
         <Links />
         <script dangerouslySetInnerHTML={{ __html: `(function(){var t=localStorage.getItem('theme')??'dark';if(t==='dark')document.documentElement.classList.add('dark');})();` }} />
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y2ZTSP1ZBL" />
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-W4YMRP9BCT" />
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-W4YMRP9BCT');`,

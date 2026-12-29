@@ -1,5 +1,6 @@
 import { AdjustmentsHorizontalIcon } from "@heroicons/react/24/outline";
 import { useState } from "react";
+import { FlyerWall } from "~/components/flyer-wall";
 import { Button } from "~/components/ui/button";
 import { ZONES } from "~/lib/data";
 import { cn } from "~/lib/utils";
@@ -105,14 +106,16 @@ export function RegionOnboarding({ onSubmit }: { onSubmit: (regions: string[]) =
   }
 
   return (
-    <div className="max-w-xl mx-auto min-h-screen p-4 flex flex-col items-center justify-center gap-5">
-      <div className="flex gap-3 items-center font-semibold">
+    <div className="isolate max-w-xl mx-auto min-h-screen p-4 flex flex-col items-center justify-center gap-5">
+      <FlyerWall />
+
+      <div className="flex gap-3 items-center font-heading font-bold text-lg">
         <img src="/raveroster/avatar.jpg" alt="" className="size-8 rounded-md" />
-        The Rave Roster
+        <span className="text-rave">The Rave Roster</span>
       </div>
 
       <div className="text-center">
-        <h1 className="text-xl font-semibold">Find events near you</h1>
+        <h1 className="font-heading text-2xl font-bold">Find events near you</h1>
         <p className="text-sm text-muted-foreground">
           Pick the regions where you're chasing vibes.
         </p>
@@ -130,7 +133,7 @@ export function RegionOnboarding({ onSubmit }: { onSubmit: (regions: string[]) =
             tabIndex: 0,
             className: cn(
               "cursor-pointer stroke-background stroke-[1.5] transition-colors outline-none focus-visible:stroke-ring",
-              isSelected ? "fill-primary hover:fill-primary/85" : "fill-muted-foreground/25 hover:fill-muted-foreground/40"
+              isSelected ? "fill-primary hover:fill-primary/85" : "fill-zinc-300 hover:fill-zinc-400 dark:fill-zinc-700 dark:hover:fill-zinc-600"
             ),
             onClick: () => toggleZone(zone.id),
             onKeyDown: (e: React.KeyboardEvent) => {
@@ -182,7 +185,7 @@ export function RegionOnboarding({ onSubmit }: { onSubmit: (regions: string[]) =
         })}
       </div> */}
 
-      <Button className="w-full max-w-xs" disabled={selectedZones.length === 0} onClick={submit}>
+      <Button variant="rave" size="lg" className="w-full max-w-xs disabled:bg-none disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100" disabled={selectedZones.length === 0} onClick={submit}>
         Submit
       </Button>
 

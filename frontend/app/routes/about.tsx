@@ -54,7 +54,7 @@ function Section({ title, intro, children }: { title: string; intro: string; chi
   return (
     <section className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <h2 className="font-semibold text-lg">{title}</h2>
+        <h2 className="font-heading font-bold text-lg">{title}</h2>
         <p className="text-muted-foreground leading-relaxed">{intro}</p>
       </div>
       {children}
@@ -66,9 +66,9 @@ export default function About() {
   return (
     <div className="flex flex-col gap-10 py-3">
       <header className="flex flex-col items-start gap-4">
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-balance">
+        <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-balance">
           Every rave, doof and festival in{" "}
-          <span className="bg-linear-to-r from-purple-600 to-pink-600 dark:from-purple-400 dark:to-pink-400 bg-clip-text text-transparent">
+          <span className="text-rave">
             one spot
           </span>
         </h1>
@@ -76,7 +76,7 @@ export default function About() {
           The Rave Roster is a curated directory of upcoming raves, doofs, and
           festivals across Australia, making it easy to see what's coming up next.
         </p>
-        <Button asChild size="lg">
+        <Button asChild variant="rave" size="lg">
           <Link to="/">Browse events</Link>
         </Button>
       </header>
@@ -106,7 +106,7 @@ export default function About() {
 
       <section className="flex flex-col sm:flex-row items-center gap-6 rounded-xl bg-card p-6 ring-1 ring-foreground/10">
         <div className="flex flex-1 flex-col items-start gap-3">
-          <h2 className="font-semibold text-lg">Get in touch</h2>
+          <h2 className="font-heading font-bold text-lg">Get in touch</h2>
           <p className="text-muted-foreground leading-relaxed">
             Got feedback or just want to say hi? Join the chat on WhatsApp, or
             scan the code with your phone.

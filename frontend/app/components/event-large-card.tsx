@@ -1,6 +1,7 @@
 import type { Event } from "~/lib/data";
 import { eventDate, eventLineup, eventTime, isHappeningNow } from "~/lib/utils";
 import { DateBadge, RegionBadge } from "./event-badges";
+import { AddToCalendar } from "./add-to-calendar";
 import { EventActions } from "./event-details-card";
 import { GenreChips } from "./event-genres";
 
@@ -37,12 +38,15 @@ export function EventLargeCard({ event }: { event: Event; }) {
         </div>
 
         <div>
-          <div className="text-center text-xl font-medium px-3">{event.name}</div>
+          <div className="text-center text-xl leading-tight font-heading font-bold px-3 pt-2">{event.name}</div>
           <div className="p-3 text-sm text-muted-foreground">
             <ul>
               {eventLineup(event) && <li>🎧 {eventLineup(event)}</li>}
               {event.promoter && <li>🌀 {event.promoter}</li>}
-              <li>📅 {eventDate(event)}</li>
+              <li className="flex justify-between gap-1">
+                <span>📅 {eventDate(event)}</span>
+                {!isHappeningNow(event) && <AddToCalendar event={event} />}
+              </li>
               <li>⏰ {eventTime(event)}</li>
               <li>📍 {event.location}</li>
               {event.venue && (

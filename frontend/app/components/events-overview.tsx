@@ -163,7 +163,7 @@ function DayStrip({
                     i === undefined
                       ? "bg-zinc-100 opacity-40 dark:bg-white/5"
                       : i === index
-                        ? "bg-foreground text-background"
+                        ? "bg-rave"
                         : "bg-zinc-100 hover:bg-zinc-300 dark:bg-white/5 dark:hover:bg-white/10",
                   )}
                 >
@@ -246,7 +246,7 @@ function DayPage({ day, events, render, layout }: { day: string; events: Event[]
 
   return (
     <div className="flex flex-col gap-1">
-      <div className="text-muted-foreground font-semibold text-base ms-3">
+      <div className="font-heading font-bold text-lg ms-3">
         {moment(day, DAY_FMT).format("dddd D MMMM")}
       </div>
       {render && (layout === "grid" ? (

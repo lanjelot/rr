@@ -6,6 +6,8 @@ import { DateBadge, RegionBadge, type EventDay } from "./event-badges";
 import { Button } from "./ui/button";
 import { Dialog, DialogClose, DialogContent, DialogPortal, DialogTitle, DialogTrigger } from "./ui/dialog";
 import { ArrowTopRightOnSquareIcon, CheckIcon, ChevronLeftIcon, ChevronRightIcon, MapPinIcon, ShareIcon, XCircleIcon, XMarkIcon } from "@heroicons/react/24/outline";
+import { AddToCalendar } from "./add-to-calendar";
+import { FlyerBackdrop } from "./flyer-backdrop";
 import { BookmarkButton } from "./bookmark-button";
 import { EventGenres } from "./event-genres";
 
@@ -199,7 +201,8 @@ function EventDialogContent({ className, ...props }: ComponentProps<typeof Dialo
 // `children` are overlaid on the flyer, for EventListDialog's counter.
 export function EventDetailsCard({ event, eventDay, children }: { event: Event; eventDay?: EventDay; children?: ReactNode }) {
   return (
-    <div className="flex-1 min-h-0 flex flex-col gap-3">
+    <div className="relative isolate flex-1 min-h-0 flex flex-col gap-3">
+      <FlyerBackdrop src={event.preview} className="absolute rounded-xl" />
       <div className="relative shrink-0">
         {/* Keyed so stepping to another event blanks the old flyer rather than
             leaving it up beside the new event's details until the new one loads. */}
@@ -222,8 +225,8 @@ export function EventDetailsCard({ event, eventDay, children }: { event: Event; 
       </div>
 
       <div className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-3 px-4">
-        <DialogTitle className="text-center">{event.name}</DialogTitle>
-        <div className="flex flex-col gap-3 text-sm text-muted-foreground">
+        <DialogTitle className="text-center text-lg leading-tight font-bold">{event.name}</DialogTitle>
+        <div className="flex flex-col gap-3 text-sm text-foreground/85">
           <ul>
             {eventLineup(event) && <li>🎧 {eventLineup(event)}</li>}
             {event.promoter && <li>🌀 {event.promoter}</li>}
@@ -231,9 +234,9 @@ export function EventDetailsCard({ event, eventDay, children }: { event: Event; 
           <ul>
             <li className="flex justify-between gap-1">
               <span>📅 {eventDate(event)}</span>
-              {isHappeningNow(event) && (
-                <span className="bg-red-300 rounded-md px-3 text-black">Happening now</span>
-              )}
+              {isHappeningNow(event)
+                ? <span className="bg-red-300 rounded-md px-3 text-black">Happening now</span>
+                : <AddToCalendar event={event} />}
             </li>
             <li>⏰ {eventTime(event)}</li>
             <li>📍 {event.location}</li>
@@ -264,12 +267,14 @@ function googleMapsUrl(event: Event) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
-// Get Tickets, share and bookmark, along the bottom of an event card.
+// Get Tickets, map, share and bookmark, for an event card or page. Where the row
+// is narrow (the dialog on a phone), the map button is down to its icon so the
+// bookmark isn't pushed off the edge.
 export function EventActions({ event, className }: { event: Event; className?: string }) {
   return (
-    <div className={cn("flex items-center gap-3 text-muted-foreground", className)}>
+    <div className={cn("@container flex items-center gap-2 text-muted-foreground", className)}>
       {event.ticket && (
-        <Button asChild variant="blue" className="flex-1">
+        <Button asChild variant="rave" className="flex-1">
           <a href={event.ticket} target="_blank" rel="noopener noreferrer">
             Get Tickets
             <ArrowTopRightOnSquareIcon />
@@ -278,13 +283,13 @@ export function EventActions({ event, className }: { event: Event; className?: s
       )}
       {event.location && (
         <Button asChild variant="outline-green">
-          <a href={googleMapsUrl(event)} target="_blank" rel="noopener noreferrer">
-            Map
+          <a href={googleMapsUrl(event)} target="_blank" rel="noopener noreferrer" aria-label="Map" title="Map">
+            <span className="hidden @xs:inline">Map</span>
             <MapPinIcon />
           </a>
         </Button>
       )}
-      <div className="ms-auto flex items-center gap-5">
+      <div className="ms-auto flex items-center gap-3 @xs:gap-5">
         <ShareEventButton event={event} />
         <BookmarkButton eventId={event.id} />
       </div>
@@ -329,8 +334,8 @@ function ShareEventButton({ event }: { event: Event }) {
 
   return (
     <>
-      {shareState !== "idle" && (
-        <span className="text-xs">{shareState === "copied" ? "Link copied" : "Couldn't copy link"}</span>
+      {shareState !== "idle" && shareState !== "copied" && (
+        <span className="text-xs">Error</span>
       )}
       <button
         type="button"

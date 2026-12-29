@@ -2,6 +2,8 @@ import { type Event } from "~/lib/data";
 import { eventLineup, eventPlace, eventTime } from "~/lib/utils";
 import { Link } from "react-router";
 import { zoneColor } from "./event-badges";
+import { GenreNames } from "./event-genres";
+import { genreChips } from "~/lib/genres";
 import { BookmarkButton } from "./bookmark-button";
 
 
@@ -9,7 +11,7 @@ import { BookmarkButton } from "./bookmark-button";
 // this is just the clickable card.
 export function EventCompactCard({ event, onClick }: { event: Event; onClick: () => void; }) {
   // const lineup = eventLineup(event);
-  const genres = (event.canonical_genres ?? []).join(", ") || event.genre;
+  const genres = genreChips(event);
 
   return (
     <div className="relative">
@@ -31,7 +33,7 @@ export function EventCompactCard({ event, onClick }: { event: Event; onClick: ()
               {/* {lineup && <li className="line-clamp-1">🎧 {lineup}</li>} */}
               <li>⏰ {eventTime(event)}</li>
               <li className="truncate">📍 {eventPlace(event)}</li>
-              {genres && <li className="line-clamp-1">🎶 {genres}</li>}
+              {genres.length > 0 && <li className="line-clamp-1">🎶 <GenreNames genres={genres} /></li>}
             </ul>
           </div>
         </div>

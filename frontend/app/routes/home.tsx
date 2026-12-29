@@ -11,8 +11,6 @@ import { BookmarkIcon, CalendarIcon, CheckIcon, ChevronDownIcon, ListBulletIcon,
 import { BookmarkIcon as BookmarkSolidIcon } from "@heroicons/react/24/solid";
 import { useState } from "react";
 
-const GOOGLE_CALENDAR_SUBSCRIBE = "https://calendar.google.com/calendar/r?cid=theraveroster%40gmail.com";
-
 export function meta({}: Route.MetaArgs) {
   return [
     { title: "The Rave Roster" },

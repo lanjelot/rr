@@ -1,9 +1,19 @@
 import { ArrowTurnDownRightIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import type { Event } from "~/lib/data";
-import { genreChips } from "~/lib/genres";
+import { genreChipColor, genreChips, genreTextColor } from "~/lib/genres";
 import { normalize } from "~/lib/search";
 import { cn } from "~/lib/utils";
+
+// Genres as a comma list, each in its own colour.
+export function GenreNames({ genres }: { genres: string[] }) {
+  return genres.map((genre, i) => (
+    <Fragment key={genre}>
+      {i > 0 && ", "}
+      <span className={genreTextColor(genre)}>{genre}</span>
+    </Fragment>
+  ));
+}
 
 // The event's parent genres, with the genres the AI read off the flyer one
 // click away. Events without parent genres fall back to the AI's.
@@ -13,11 +23,11 @@ export function EventGenres({ event }: { event: Event }) {
   const raw = event.genre ?? "";
 
   if (!canonical && !raw) return null;
-  if (!canonical || normalize(canonical) === normalize(raw)) return <li>🎶 {canonical || raw}</li>;
+  if (!canonical || normalize(canonical) === normalize(raw)) return <li>🎶 <GenreNames genres={genreChips(event)} /></li>;
 
   return (
     <li>
-      🎶 {canonical}
+      🎶 <GenreNames genres={event.canonical_genres ?? []} />
       <button
         className={cn(
           "ms-1 inline-flex align-text-bottom rounded-sm cursor-pointer hover:text-foreground",
@@ -50,7 +60,7 @@ export function GenreChips({ event, singleRow = false, className, chipClassName 
       {genres.map(genre => (
         <li
           key={genre}
-          className={cn("h-5 px-2 rounded-full bg-white dark:bg-white/10 text-xs leading-5 whitespace-nowrap text-secondary-foreground", chipClassName)}
+          className={cn("h-5 px-2 rounded-full bg-white dark:bg-white/10 text-xs leading-5 whitespace-nowrap text-secondary-foreground", chipClassName, genreChipColor(genre))}
         >
           {genre}
         </li>

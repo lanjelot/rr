@@ -6,7 +6,9 @@ import { Button } from "./ui/button";
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { useFlyerOverlay, FlyerOverlay } from "../hooks/flyer-overlay";
 import { DateBadge, RegionBadge } from "./event-badges";
-import { TicketLink } from "./ticket-link";
+import { AddToCalendar } from "./add-to-calendar";
+import { FlyerBackdrop } from "./flyer-backdrop";
+import { EventActions } from "./event-details-card";
 import { EventLocationMap } from "./event-location-map";
 import { EventGenres } from "./event-genres";
 
@@ -18,6 +20,7 @@ export function EventDetails({ event }: { event: Event; }) {
 
   return (
     <>
+      <FlyerBackdrop src={event.preview} className="fixed" />
       <div className="flex flex-col gap-3">
         <Button
           variant="outline"
@@ -47,8 +50,8 @@ export function EventDetails({ event }: { event: Event; }) {
             <RegionBadge event={event} />
           </div>
 
-          <div className="text-center font-medium m-3">{event.name}</div>
-          <div className="flex flex-col gap-3 text-sm text-muted-foreground">
+          <h1 className="text-center text-2xl leading-tight font-heading font-bold m-3">{event.name}</h1>
+          <div className="flex flex-col gap-3 text-sm text-foreground/85">
             <ul>
               {eventLineup(event) && (
                 <li>🎧 {eventLineup(event)}</li>
@@ -60,9 +63,9 @@ export function EventDetails({ event }: { event: Event; }) {
             <ul>
               <li className="flex justify-between gap-1">
                 <span>📅 {eventDate(event)}</span>
-                {isHappeningNow(event) && (
-                  <span className="bg-red-300 rounded-md px-3 text-black">Happening now</span>
-                )}
+                {isHappeningNow(event)
+                  ? <span className="bg-red-300 rounded-md px-3 text-black">Happening now</span>
+                  : <AddToCalendar event={event} />}
               </li>
               <li>⏰ {eventTime(event)}</li>
               <li>📍 {event.location}</li>
@@ -72,13 +75,11 @@ export function EventDetails({ event }: { event: Event; }) {
             </ul>
             <ul>
               <EventGenres event={event} />
-              {event.ticket && (
-                <li>🎫 <TicketLink event={event} /></li>
-              )}
             </ul>
             {/* {event.notes && (
               <div>✨ {renderTextWithLinksAndBreaks(event.notes)}</div>
             )} */}
+            <EventActions event={event} />
             {typeof event.latitude === "number" && typeof event.longitude === "number" && (
               <EventLocationMap latitude={event.latitude} longitude={event.longitude} />
             )}

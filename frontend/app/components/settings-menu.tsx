@@ -16,6 +16,7 @@ import { Separator } from "~/components/ui/separator";
 import { useGenres } from "~/contexts/genre-context";
 import { useRegion } from "~/contexts/region-context";
 import { useTheme } from "~/contexts/theme-context";
+import { GOOGLE_CALENDAR_SUBSCRIBE } from "~/lib/calendar";
 import { REGIONS, SUBREGIONS, regionLabel } from "~/lib/data";
 import { GENRES } from "~/lib/genres";
 import { cn } from "~/lib/utils";
@@ -277,7 +278,7 @@ function SubView({ title, onBack, children }: { title: string; onBack: () => voi
   );
 }
 
-// The region and genre filters, plus the theme and a link to About. The filters
+// The region and genre filters, plus the theme and links to the Google Calendar and About. The filters
 // open as their own view, sliding in over the main one. Pages that don't filter
 // events leave them out.
 export function SettingsMenu({ showFilters }: { showFilters: boolean }) {
@@ -362,6 +363,12 @@ export function SettingsMenu({ showFilters }: { showFilters: boolean }) {
               </>
             )}
             <ThemeButton />
+            <Button variant="ghost" className="justify-start" asChild>
+              <a href={GOOGLE_CALENDAR_SUBSCRIBE} target="_blank" rel="noopener noreferrer" onClick={() => openChange(false)}>
+                Subscribe in Google Calendar
+                <img src="/raveroster/google-calendar.svg" alt="" className="ms-auto size-4" />
+              </a>
+            </Button>
             <Button variant="ghost" className="justify-start" asChild>
               <Link to="/about" onClick={() => openChange(false)}>
                 About

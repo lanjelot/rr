@@ -1,4 +1,4 @@
-import { BookmarkIcon, EqualsIcon, ListBulletIcon, MapIcon, Squares2X2Icon } from "@heroicons/react/24/outline";
+import { BookmarkIcon, CalendarDaysIcon, EqualsIcon, ListBulletIcon, MapIcon, Squares2X2Icon } from "@heroicons/react/24/outline";
 import moment from "moment";
 import type { ShouldRevalidateFunctionArgs } from "react-router";
 import { useSearchParams } from "react-router";
@@ -7,9 +7,11 @@ import { EventListDialog } from "~/components/event-details-card";
 import { EventGridCard } from "~/components/event-grid-card";
 import { EventLargeCard } from "~/components/event-large-card";
 import { EventMap } from "~/components/event-map";
+import { Button } from "~/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "~/components/ui/toggle-group";
 import { useBookmarks } from "~/contexts/bookmarks-context";
 import { useUrlDialogParam } from "~/hooks/url-dialog";
+import { downloadIcs } from "~/lib/calendar";
 import { fetchEvents, type Event } from "~/lib/data";
 import { isFutureEvent } from "~/lib/utils";
 import type { Route } from "./+types/saved";
@@ -93,26 +95,34 @@ export default function Saved({
 
   return (
     <div className="flex flex-col gap-4">
-      <ToggleGroup
-        type="single"
-        variant="outline"
-        className="self-end"
-        value={viewMode}
-        onValueChange={(value) => value && setViewMode(value as ViewMode)}
-      >
-        <ToggleGroupItem value="list" aria-label="List view" title="List">
-          <ListBulletIcon />
-        </ToggleGroupItem>
-        <ToggleGroupItem value="grid" aria-label="Grid view" title="Grid">
-          <Squares2X2Icon />
-        </ToggleGroupItem>
-        <ToggleGroupItem value="large" aria-label="Card view" title="Card">
-          <EqualsIcon />
-        </ToggleGroupItem>
-        <ToggleGroupItem value="map" aria-label="Map view" title="Map">
-          <MapIcon />
-        </ToggleGroupItem>
-      </ToggleGroup>
+      <div className="flex items-center justify-between gap-2">
+        <Button
+          variant="outline"
+          title="Download your saved events as a calendar file"
+          onClick={() => downloadIcs(saved.filter((event) => isBookmarked(event.id)), "raveroster-saved.ics")}
+        >
+          <CalendarDaysIcon /> Add all to calendar
+        </Button>
+        <ToggleGroup
+          type="single"
+          variant="outline"
+          value={viewMode}
+          onValueChange={(value) => value && setViewMode(value as ViewMode)}
+        >
+          <ToggleGroupItem value="list" aria-label="List view" title="List">
+            <ListBulletIcon />
+          </ToggleGroupItem>
+          <ToggleGroupItem value="grid" aria-label="Grid view" title="Grid">
+            <Squares2X2Icon />
+          </ToggleGroupItem>
+          <ToggleGroupItem value="large" aria-label="Card view" title="Card">
+            <EqualsIcon />
+          </ToggleGroupItem>
+          <ToggleGroupItem value="map" aria-label="Map view" title="Map">
+            <MapIcon />
+          </ToggleGroupItem>
+        </ToggleGroup>
+      </div>
       {viewMode === "map" ? (
         // The map keeps its own dialog over the cards in view.
         <EventMap events={saved} />
@@ -120,7 +130,7 @@ export default function Saved({
         <>
           {groupByDay(saved).map(({ day, events }) => (
             <div key={day} className="flex flex-col gap-1">
-              <div className="text-muted-foreground font-semibold text-base ms-3">
+              <div className="font-heading font-bold text-lg ms-3">
                 {moment(day, "YYYY-MM-DD").format("dddd D MMMM")}
               </div>
               {viewMode === "grid" ? (
