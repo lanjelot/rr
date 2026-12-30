@@ -428,15 +428,16 @@ export function SettingsMenu({ showFilters }: { showFilters: boolean }) {
                 <Separator orientation="horizontal" />
               </>
             )}
-            <ThemeButton />
             <NotifyButton />
             <InstallButton />
-            <Button variant="ghost" className="justify-start" asChild>
+            {/* <Button variant="ghost" className="justify-start" asChild>
               <a href={GOOGLE_CALENDAR_SUBSCRIBE} target="_blank" rel="noopener noreferrer" onClick={() => openChange(false)}>
                 Subscribe in Google Calendar
                 <img src="/raveroster/google-calendar.svg" alt="" className="ms-auto size-4" />
               </a>
-            </Button>
+            </Button> */}
+            <Separator orientation="horizontal" />
+            <ThemeButton />
             <Button variant="ghost" className="justify-start" asChild>
               <Link to="/about" onClick={() => openChange(false)}>
                 About
