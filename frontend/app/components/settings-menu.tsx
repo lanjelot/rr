@@ -354,7 +354,7 @@ export function SettingsMenu({ showFilters }: { showFilters: boolean }) {
   const [view, setView] = useState<View>("main");
   // The main view only slides back in when coming back from a list, not on open.
   const [returned, setReturned] = useState(false);
-  const genreFilterOn = showFilters && (selectedGenres.length > 0 || hideClubs);
+  const genreFilterOn = showFilters && selectedGenres.length > 0;
 
   function back() {
     // A subregion list goes back to the region list it was opened from.
