@@ -11,6 +11,9 @@ type RegionContextType = {
   excludedSubregions: string[];
   setExcludedSubregions: (subregions: string[]) => void;
   inSelectedRegions: (event: Event) => boolean;
+  // The visitor's own selection, even while they browse a shared link's regions.
+  ownRegions: string[];
+  ownExcludedSubregions: string[];
 };
 
 const RegionContext = createContext<RegionContextType>({
@@ -19,6 +22,8 @@ const RegionContext = createContext<RegionContextType>({
   excludedSubregions: [],
   setExcludedSubregions: () => {},
   inSelectedRegions: () => true,
+  ownRegions: [],
+  ownExcludedSubregions: [],
 });
 
 function loadExcludedSubregions(): string[] {
@@ -130,7 +135,17 @@ export function RegionProvider({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <RegionContext.Provider value={{ selectedRegions, setSelectedRegions, excludedSubregions, setExcludedSubregions, inSelectedRegions }}>
+    <RegionContext.Provider
+      value={{
+        selectedRegions,
+        setSelectedRegions,
+        excludedSubregions,
+        setExcludedSubregions,
+        inSelectedRegions,
+        ownRegions: savedRegions,
+        ownExcludedSubregions: savedExcludedSubregions,
+      }}
+    >
       {children}
     </RegionContext.Provider>
   );

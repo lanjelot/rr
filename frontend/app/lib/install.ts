@@ -27,12 +27,12 @@ if (typeof window !== "undefined") {
   });
 }
 
-function isInstalled(): boolean {
+export function isInstalled(): boolean {
   return window.matchMedia("(display-mode: standalone)").matches;
 }
 
 // iPads report themselves as Macs, but no Mac has a touch screen.
-function isIos(): boolean {
+export function isIos(): boolean {
   return /iphone|ipad|ipod/i.test(navigator.userAgent)
     || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 }

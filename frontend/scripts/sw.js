@@ -75,3 +75,32 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(cacheFirst(request, SHELL_CACHE));
   }
 });
+
+// Sent by the backend, see backend/raveroster/push.py
+self.addEventListener("push", (event) => {
+  // Browsers want every push shown, so there's always something to show.
+  let message = {};
+  try {
+    message = event.data.json();
+  } catch {}
+  const { title = "The Rave Roster", body = "See what's coming up", url = "/", image, tag } = message;
+  event.waitUntil(self.registration.showNotification(title, {
+    body,
+    image, // only Android and Windows show it
+    tag, // replaces an earlier one with the same tag
+    icon: "/raveroster/icons/icon-192.png",
+    badge: "/raveroster/icons/badge-96.png",
+    data: { url },
+  }));
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = new URL(event.notification.data.url, self.location.origin).href;
+  event.waitUntil((async () => {
+    const [open] = await self.clients.matchAll({ type: "window" });
+    if (!open) return self.clients.openWindow(url);
+    await open.focus();
+    return open.navigate(url);
+  })());
+});

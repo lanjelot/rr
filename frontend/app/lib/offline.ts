@@ -5,12 +5,12 @@ const OFFLINE_SUPPORT = import.meta.env.PROD && STATIC_DATA;
 // Same name as in scripts/sw.js, which serves flyers from it.
 const FLYER_CACHE = "saved-flyers";
 
-function supported(): boolean {
+export function supportsServiceWorker(): boolean {
   return OFFLINE_SUPPORT && "serviceWorker" in navigator && "caches" in window;
 }
 
 export function registerServiceWorker() {
-  if (supported()) navigator.serviceWorker.register("/sw.js").catch(() => {});
+  if (supportsServiceWorker()) navigator.serviceWorker.register("/sw.js").catch(() => {});
 }
 
 async function syncFlyers(eventIds: number[]) {
@@ -34,5 +34,5 @@ let queue: Promise<void> = Promise.resolve();
 
 // Keeps the flyers of bookmarked events on the device, and only those.
 export function keepFlyersOffline(eventIds: number[]) {
-  if (supported()) queue = queue.then(() => syncFlyers(eventIds)).catch(() => {});
+  if (supportsServiceWorker()) queue = queue.then(() => syncFlyers(eventIds)).catch(() => {});
 }

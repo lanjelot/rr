@@ -21,6 +21,7 @@ import { GOOGLE_CALENDAR_SUBSCRIBE } from "~/lib/calendar";
 import { REGIONS, SUBREGIONS, regionLabel } from "~/lib/data";
 import { GENRES } from "~/lib/genres";
 import { promptInstall, useInstallMethod } from "~/lib/install";
+import { disablePush, enablePush, usePushPrefs, usePushStatus } from "~/lib/push";
 import { cn } from "~/lib/utils";
 
 // "Electronic" is the catch-all genre, and every event is already shown when
@@ -38,12 +39,14 @@ export function CheckboxButton({
   onClick,
   className,
   trailing = false,
+  disabled,
   children,
 }: {
   checked: boolean;
   onClick: () => void;
   className?: string;
   trailing?: boolean;
+  disabled?: boolean;
   children: React.ReactNode;
 }) {
   return (
@@ -52,6 +55,7 @@ export function CheckboxButton({
       className={cn(trailing ? "justify-between" : "justify-start", className)}
       role="checkbox"
       aria-checked={checked}
+      disabled={disabled}
       onClick={onClick}
     >
       {trailing && children}
@@ -232,7 +236,6 @@ function SubregionList({ region, onClose }: { region: string; onClose: () => voi
   );
 }
 
-// Shows the theme a click switches to.
 // iPhones have no install prompt for sites to open, so there it says how.
 function InstallButton() {
   const method = useInstallMethod();
@@ -260,6 +263,40 @@ function InstallButton() {
   );
 }
 
+// Push notifications, by the visitor's regions and genres.
+function NotifyButton() {
+  const status = usePushStatus();
+  const prefs = usePushPrefs();
+  const [showSteps, setShowSteps] = useState(false);
+
+  if (status === "unsupported") return null;
+
+  const hint = status === "blocked" ? "Notifications are blocked. Allow them for this site in your browser's settings."
+    : status === "failed" ? "That didn't work. Check your connection and try again."
+    : status === "on" ? "We'll let you know what's on in your regions and genres."
+    : status === "install" && showSteps ? "On iPhone, install the app first, then turn this on there."
+    : null;
+
+  return (
+    <>
+      <CheckboxButton
+        trailing
+        checked={status === "on"}
+        disabled={status === "busy" || status === "blocked"}
+        onClick={() => {
+          if (status === "install") setShowSteps(!showSteps);
+          else if (status === "on") disablePush();
+          else enablePush(prefs);
+        }}
+      >
+        Notify me about events
+      </CheckboxButton>
+      {hint && <p className="px-2.5 pb-1 text-xs text-muted-foreground">{hint}</p>}
+    </>
+  );
+}
+
+// Shows the theme a click switches to.
 function ThemeButton() {
   const { isDark, toggleTheme } = useTheme();
 
@@ -392,6 +429,7 @@ export function SettingsMenu({ showFilters }: { showFilters: boolean }) {
               </>
             )}
             <ThemeButton />
+            <NotifyButton />
             <InstallButton />
             <Button variant="ghost" className="justify-start" asChild>
               <a href={GOOGLE_CALENDAR_SUBSCRIBE} target="_blank" rel="noopener noreferrer" onClick={() => openChange(false)}>

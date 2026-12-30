@@ -9,12 +9,15 @@ import { BookmarksProvider } from "~/contexts/bookmarks-context";
 import { GenreProvider } from "~/contexts/genre-context";
 import { SettingsMenu } from "~/components/settings-menu";
 import { NavSearch } from "~/components/nav-search";
+import { usePushSync } from "~/lib/push";
 import { useRefreshOnResume } from "~/hooks/refresh-on-resume";
 
 // Saved ignores the region and genre filters, and About lists no events.
 const ROUTES_WITHOUT_FILTERS = ["/saved", "/about"];
 
 function Navbar() {
+  // Here rather than in the layout, which is outside the filters' contexts.
+  usePushSync();
   const { pathname } = useLocation();
   const showFilters = !ROUTES_WITHOUT_FILTERS.includes(
     pathname.replace(/\/+$/, "") || "/"
